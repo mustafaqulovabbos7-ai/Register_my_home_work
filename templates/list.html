@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ro'yxatdan o'tganlar</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f4f6f9; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #4272d7; color: white; }
+        a.btn { display: inline-block; margin-bottom: 15px; padding: 10px 16px; background: #4272d7; color: #fff; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Ro'yxatdan o'tgan foydalanuvchilar</h2>
+    <a href="{% url 'main' %}" class="btn">+ Yangi odam qo'shish</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Familiya</th>
+                <th>Kompaniya</th>
+                <th>Email</th>
+                <th>Telefon</th>
+                <th>Mavjudmi (Exist)</th>
+                <th>Amal</th> <!-- 1. Sarlavha oxiriga shu ustun qo'shiladi -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in persons %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ person.first_name }}</td>
+                <td>{{ person.last_name }}</td>
+                <td>{{ person.company }}</td>
+                <td>{{ person.email }}</td>
+                <td>{{ person.phone }}</td>
+                <td>{{ person.exist }}</td>
+                <td><a href="{% url 'delete_person' person.id %}">O'chirish</a></td> <!-- 2. Har bir qator oxiriga shu qo'shiladi -->
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">Hozircha hech kim ro'yxatdan o'tmagan.</td> <!-- 3. Ustun 8 ta bo'lgani uchun colspan="8" -->
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
